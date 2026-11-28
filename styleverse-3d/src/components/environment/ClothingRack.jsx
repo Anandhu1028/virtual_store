@@ -1,12 +1,9 @@
+
 import { Suspense } from 'react'
 import { Text, RoundedBox } from '@react-three/drei'
 
 import ClothingModel from '../products/ClothingModel'
 import Hanger from './Hanger'
-
-// ========================================
-// PRODUCT COLLECTIONS
-// ========================================
 
 const collections = {
   tshirt: {
@@ -14,11 +11,9 @@ const collections = {
     subtitle: 'EVERYDAY ESSENTIALS',
     price: '₹499',
     model: '/models/clothing/tshirt.glb',
-
     height: 0.85,
     garmentY: 1.96,
     hangerWidth: 0.48,
-
     colors: [
       null,
       '#d4d4d4',
@@ -35,11 +30,9 @@ const collections = {
     subtitle: 'MODERN COMFORT',
     price: '₹999',
     model: '/models/clothing/hoodie.glb',
-
     height: 0.95,
     garmentY: 1.88,
     hangerWidth: 0.52,
-
     colors: [
       null,
       '#c8c8c8',
@@ -56,11 +49,9 @@ const collections = {
     subtitle: 'SMART CASUALS',
     price: '₹799',
     model: '/models/clothing/shirt.glb',
-
     height: 0.9,
     garmentY: 1.94,
     hangerWidth: 0.46,
-
     colors: [
       null,
       '#a9bacb',
@@ -73,53 +64,71 @@ const collections = {
   },
 }
 
-// ========================================
-// PREMIUM RACK SIGNAGE
-// ========================================
+function MetalMaterial({
+  color = '#292929',
+  roughness = 0.38,
+  metalness = 0.75,
+}) {
+  return (
+    <meshStandardMaterial
+      color={color}
+      roughness={roughness}
+      metalness={metalness}
+    />
+  )
+}
 
 function RackSign({ collection }) {
   return (
     <group position={[0, 2.48, 0]}>
-
-      {/* Sign mounting supports */}
       {[-0.48, 0.48].map((x) => (
         <mesh
           key={x}
           position={[x, -0.22, 0]}
         >
           <boxGeometry args={[0.025, 0.25, 0.025]} />
-
-          <meshStandardMaterial
-            color="#252525"
-            metalness={0.6}
-            roughness={0.5}
+          <MetalMaterial
+            color="#222222"
+            roughness={0.42}
           />
         </mesh>
       ))}
 
-      {/* Premium sign board */}
       <RoundedBox
         args={[1.35, 0.42, 0.055]}
         radius={0.015}
         smoothness={3}
+        castShadow
       >
         <meshStandardMaterial
-          color="#252525"
-          roughness={0.85}
+          color="#202020"
+          metalness={0.15}
+          roughness={0.68}
         />
       </RoundedBox>
 
-      {/* Double-sided category signage */}
+      {/* Fine metallic border */}
+      <RoundedBox
+        args={[1.32, 0.39, 0.012]}
+        radius={0.012}
+        smoothness={3}
+        position={[0, 0, -0.029]}
+      >
+        <MetalMaterial
+          color="#49443e"
+          roughness={0.55}
+          metalness={0.45}
+        />
+      </RoundedBox>
+
       {[0, Math.PI].map((rotation, index) => (
         <group
           key={index}
           rotation={[0, rotation, 0]}
         >
           <Suspense fallback={null}>
-
-            {/* Category name */}
             <Text
-              position={[0, 0.115, 0.032]}
+              position={[0, 0.115, 0.034]}
               fontSize={0.065}
               maxWidth={1.25}
               color="#f5f2eb"
@@ -129,9 +138,8 @@ function RackSign({ collection }) {
               {collection.title}
             </Text>
 
-            {/* Category description */}
             <Text
-              position={[0, 0.015, 0.032]}
+              position={[0, 0.015, 0.034]}
               fontSize={0.038}
               color="#c4b8a7"
               anchorX="center"
@@ -140,9 +148,8 @@ function RackSign({ collection }) {
               {collection.subtitle}
             </Text>
 
-            {/* Price */}
             <Text
-              position={[0, -0.105, 0.032]}
+              position={[0, -0.105, 0.034]}
               fontSize={0.085}
               color="#ffffff"
               anchorX="center"
@@ -150,18 +157,12 @@ function RackSign({ collection }) {
             >
               {collection.price}
             </Text>
-
           </Suspense>
         </group>
       ))}
-
     </group>
   )
 }
-
-// ========================================
-// MAIN CLOTHING RACK
-// ========================================
 
 export default function ClothingRack({
   position = [0, 0, 0],
@@ -175,86 +176,103 @@ export default function ClothingRack({
 
   return (
     <group position={position}>
-
-      {/* Premium matte rack base */}
+      {/* Solid powder-coated steel base */}
       <RoundedBox
         args={[3.4, 0.12, 1.2]}
         radius={0.025}
-        smoothness={3}
+        smoothness={4}
         position={[0, 0.06, 0]}
         receiveShadow
+        castShadow
       >
-        <meshStandardMaterial
-          color="#292929"
-          roughness={0.8}
-          metalness={0.1}
+        <MetalMaterial
+          color="#292b2b"
+          roughness={0.58}
+          metalness={0.55}
         />
       </RoundedBox>
 
-      {/* Base edge detailing */}
+      {/* Lower protective trim */}
       <mesh position={[0, 0.025, 0]}>
         <boxGeometry args={[3.32, 0.04, 1.12]} />
-
-        <meshStandardMaterial
-          color="#171717"
-          roughness={0.85}
+        <MetalMaterial
+          color="#151718"
+          roughness={0.48}
         />
       </mesh>
 
-      {/* Vertical metal supports */}
+      {/* Metal supports */}
       {[-1.5, 1.5].map((x) => (
         <group key={x}>
-
           <mesh
             position={[x, 1.1, 0]}
             castShadow
           >
             <boxGeometry args={[0.055, 2.2, 0.055]} />
-
-            <meshStandardMaterial
-              color="#252525"
-              metalness={0.65}
-              roughness={0.5}
+            <MetalMaterial
+              color="#303233"
+              roughness={0.36}
             />
           </mesh>
 
-          {/* Support mounting plates */}
+          {/* Base mounting plate */}
           <mesh position={[x, 0.135, 0]}>
             <boxGeometry args={[0.17, 0.03, 0.17]} />
-
-            <meshStandardMaterial
-              color="#252525"
-              metalness={0.6}
-              roughness={0.5}
+            <MetalMaterial
+              color="#252728"
+              roughness={0.4}
             />
           </mesh>
 
+          {/* Decorative fastening points */}
+          {[-0.045, 0.045].map((offset) => (
+            <mesh
+              key={offset}
+              position={[x + offset, 0.155, 0]}
+              rotation={[-Math.PI / 2, 0, 0]}
+            >
+              <cylinderGeometry
+                args={[0.008, 0.008, 0.002, 10]}
+              />
+              <MetalMaterial
+                color="#717577"
+                roughness={0.3}
+                metalness={0.85}
+              />
+            </mesh>
+          ))}
+
+          {/* Rod mounting cap */}
+          <mesh position={[x, 2.15, 0]}>
+            <sphereGeometry args={[0.038, 12, 12]} />
+            <MetalMaterial
+              color="#2a2c2d"
+              roughness={0.32}
+            />
+          </mesh>
         </group>
       ))}
 
-      {/* Main hanging rod */}
+      {/* Satin black hanging rod */}
       <mesh
         position={[0, 2.15, 0]}
         rotation={[0, 0, Math.PI / 2]}
         castShadow
       >
         <cylinderGeometry
-          args={[0.025, 0.025, 3.1, 16]}
+          args={[0.025, 0.025, 3.1, 24]}
         />
-
-        <meshStandardMaterial
-          color="#292929"
-          metalness={0.75}
-          roughness={0.4}
+        <MetalMaterial
+          color="#363839"
+          roughness={0.3}
+          metalness={0.85}
         />
       </mesh>
 
-      {/* Premium category and pricing board */}
       <RackSign collection={collection} />
 
-      {/* Realistic hanging garments */}
+      {/* Preserve every interactive GLB garment */}
       <Suspense fallback={null}>
-
         {Array.from({ length: count }, (_, i) => (
           <group
             key={`${type}-${i}`}
@@ -265,14 +283,11 @@ export default function ClothingRack({
             ]}
             rotation={[0, Math.PI / 2, 0]}
           >
-
-            {/* Product-specific wooden hanger */}
             <Hanger
               position={[0, 2.02, 0]}
               width={collection.hangerWidth}
             />
 
-            {/* Realistic GLB garment */}
             <ClothingModel
               model={collection.model}
               position={[
@@ -288,12 +303,9 @@ export default function ClothingRack({
               }
               anchor="top"
             />
-
           </group>
         ))}
-
       </Suspense>
-
     </group>
   )
 }

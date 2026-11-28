@@ -1,6 +1,9 @@
+
 import { Suspense } from 'react'
 import { RoundedBox, Text } from '@react-three/drei'
+
 import FoldedClothing from './FoldedClothing'
+import OakMaterial from '../materials/OakMaterial'
 
 const collections = [
   { color: '#d8c5ab', count: 4 },
@@ -11,13 +14,23 @@ const collections = [
   { color: '#eae7df', count: 3 },
 ]
 
+function TableMetalMaterial() {
+  return (
+    <meshStandardMaterial
+      color="#2a2c2c"
+      metalness={0.7}
+      roughness={0.35}
+    />
+  )
+}
+
 export default function DisplayTable({
   position = [0, 0, 0],
 }) {
   return (
     <group position={position}>
 
-      {/* Premium oak tabletop */}
+      {/* Natural oak tabletop */}
       <RoundedBox
         args={[3.5, 0.12, 1.8]}
         radius={0.025}
@@ -26,61 +39,82 @@ export default function DisplayTable({
         castShadow
         receiveShadow
       >
-        <meshStandardMaterial
-          color="#b79a76"
-          roughness={0.82}
-          metalness={0}
+        <OakMaterial
+          repeatX={2}
+          repeatY={1}
+          roughness={0.68}
         />
       </RoundedBox>
 
-      {/* Tabletop edge detailing */}
+      {/* Contrasting oak edge */}
       <RoundedBox
         args={[3.42, 0.045, 1.72]}
         radius={0.015}
         position={[0, 0.825, 0]}
+        castShadow
       >
-        <meshStandardMaterial
-          color="#927859"
-          roughness={0.85}
+        <OakMaterial
+          repeatX={2}
+          repeatY={1}
+          color="#c7b49d"
+          roughness={0.75}
         />
       </RoundedBox>
 
-      {/* Black metal legs */}
+      {/* Fine black metal edging */}
+      {[-0.87, 0.87].map((z) => (
+        <mesh
+          key={z}
+          position={[0, 0.84, z]}
+        >
+          <boxGeometry args={[3.3, 0.012, 0.012]} />
+          <TableMetalMaterial />
+        </mesh>
+      ))}
+
+      {/* Satin metal legs */}
       {[-1.55, 1.55].map((x) =>
         [-0.72, 0.72].map((z) => (
-          <mesh
-            key={`${x}-${z}`}
-            position={[x, 0.43, z]}
-            castShadow
-          >
-            <boxGeometry
-              args={[0.065, 0.86, 0.065]}
-            />
+          <group key={`${x}-${z}`}>
 
-            <meshStandardMaterial
-              color="#202020"
-              metalness={0.55}
-              roughness={0.55}
-            />
-          </mesh>
+            <mesh
+              position={[x, 0.43, z]}
+              castShadow
+            >
+              <boxGeometry args={[0.065, 0.86, 0.065]} />
+              <TableMetalMaterial />
+            </mesh>
+
+            {/* Floor contact feet */}
+            <mesh position={[x, 0.018, z]}>
+              <boxGeometry args={[0.085, 0.036, 0.085]} />
+              <meshStandardMaterial
+                color="#171818"
+                roughness={0.9}
+              />
+            </mesh>
+
+          </group>
         ))
       )}
 
-      {/* Lower wooden shelf */}
+      {/* Natural oak lower shelf */}
       <RoundedBox
         args={[3.15, 0.08, 1.45]}
         radius={0.015}
+        smoothness={4}
         position={[0, 0.2, 0]}
         castShadow
         receiveShadow
       >
-        <meshStandardMaterial
-          color="#b79a76"
-          roughness={0.85}
+        <OakMaterial
+          repeatX={2}
+          repeatY={1}
+          roughness={0.78}
         />
       </RoundedBox>
 
-      {/* Realistic folded clothing stacks */}
+      {/* Preserve existing folded clothing */}
       {collections.map(({ color, count }, i) => (
         <group
           key={i}
@@ -90,7 +124,6 @@ export default function DisplayTable({
             i < 3 ? -0.43 : 0.43,
           ]}
         >
-
           {Array.from({ length: count }, (_, layer) => (
             <FoldedClothing
               key={layer}
@@ -108,41 +141,33 @@ export default function DisplayTable({
               showCollar={layer === count - 1}
             />
           ))}
-
         </group>
       ))}
 
-      {/* Premium retail information stand */}
+      {/* Existing pricing stand */}
       <group
         position={[1.4, 1.07, 0]}
         rotation={[0, -Math.PI / 2, 0]}
       >
-
-        {/* Sign base */}
         <RoundedBox
           args={[0.24, 0.025, 0.16]}
           radius={0.008}
           position={[0, -0.095, 0]}
         >
-          <meshStandardMaterial
-            color="#242424"
-            roughness={0.65}
-          />
+          <TableMetalMaterial />
         </RoundedBox>
 
-        {/* Sign body */}
         <RoundedBox
           args={[0.23, 0.22, 0.025]}
           radius={0.008}
         >
           <meshStandardMaterial
             color="#f5f1e9"
-            roughness={0.85}
+            roughness={0.78}
           />
         </RoundedBox>
 
         <Suspense fallback={null}>
-
           <Text
             position={[0, 0.067, 0.015]}
             fontSize={0.019}
@@ -172,9 +197,7 @@ export default function DisplayTable({
           >
             ₹499
           </Text>
-
         </Suspense>
-
       </group>
 
     </group>
